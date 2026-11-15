@@ -177,7 +177,7 @@ export default async function PolicyPage({ params }) {
       <main className={styles.policyLayout}>
         <div className={styles.container}>
           <h1>Policy Not Found</h1>
-          <Link href="/" className={styles.homeLink}>Return to Home</Link>
+          <Link prefetch={false} href="/" className={styles.homeLink}>Return to Home</Link>
         </div>
       </main>
     );

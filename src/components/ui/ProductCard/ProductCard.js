@@ -210,7 +210,7 @@ export default function ProductCard({ product, sizes = "(max-width: 768px) 50vw,
           </button>
 
           {isVtonActive && (
-            <Link
+            <Link prefetch={false}
               href={`/product/${productHandle}?vton=true`}
               className={styles.actionBtn}
               aria-label="Virtual Try-On"
@@ -226,7 +226,7 @@ export default function ProductCard({ product, sizes = "(max-width: 768px) 50vw,
         </div>
 
         {/* Product Image Link with Horizontal Swipe-to-Slide Track */}
-        <Link
+        <Link prefetch={false}
           href={`/product/${productHandle}`}
           className={styles.imageLink}
           aria-label={product.title}
@@ -304,7 +304,7 @@ export default function ProductCard({ product, sizes = "(max-width: 768px) 50vw,
 
       {/* Product Metadata Block (Flex pinned for perfect baseline alignment) */}
       <div className={styles.productInfo}>
-        <Link
+        <Link prefetch={false}
           href={`/product/${productHandle}`}
           className={styles.productTitle}
           title={product.title}

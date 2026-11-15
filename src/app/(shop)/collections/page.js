@@ -118,7 +118,7 @@ export default async function CollectionsPage() {
 
         <div className={styles.grid}>
           {displayCollections.map((col) => (
-            <Link
+            <Link prefetch={false}
               key={col.handle}
               href={`/collections/${col.handle}`}
               className={styles.card}

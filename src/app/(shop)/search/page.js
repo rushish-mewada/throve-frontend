@@ -49,7 +49,7 @@ export default async function SearchPage({ searchParams }) {
           <div className={styles.emptyState}>
             <h2>No results found</h2>
             <p>We couldn't find any items matching "{rawQuery}". Try checking your spelling or using different keywords.</p>
-            <Link href="/collections" className={styles.primaryBtn}>Shop All</Link>
+            <Link prefetch={false} href="/collections" className={styles.primaryBtn}>Shop All</Link>
           </div>
         ) : (
           <div className={styles.gridContainer}>

@@ -27,7 +27,7 @@ export default function ErrorBoundary({ error, reset }) {
           >
             Try Again
           </button>
-          <Link href="/" className={styles.secondaryBtn}>
+          <Link prefetch={false} href="/" className={styles.secondaryBtn}>
             Return to Homepage
           </Link>
         </div>

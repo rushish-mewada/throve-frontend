@@ -166,21 +166,21 @@ export default function FloatingSearch({ isOpen, onClose }) {
               <div style={{ marginTop: "12px" }}>
                 <span className={styles.sectionLabel}>Quick Collections</span>
                 <div className={styles.quickCategories}>
-                  <Link
+                  <Link prefetch={false}
                     href="/collections/women"
                     onClick={handleClose}
                     className={styles.categoryLink}
                   >
                     Women's Collection
                   </Link>
-                  <Link
+                  <Link prefetch={false}
                     href="/collections/men"
                     onClick={handleClose}
                     className={styles.categoryLink}
                   >
                     Men's Collection
                   </Link>
-                  <Link
+                  <Link prefetch={false}
                     href="/collections/new-arrivals"
                     onClick={handleClose}
                     className={styles.categoryLink}
@@ -200,7 +200,7 @@ export default function FloatingSearch({ isOpen, onClose }) {
               </div>
               <div className={styles.resultsList}>
                 {results.map((product) => (
-                  <Link
+                  <Link prefetch={false}
                     key={product.id}
                     href={`/product/${product.handle}`}
                     onClick={handleClose}
@@ -254,7 +254,7 @@ export default function FloatingSearch({ isOpen, onClose }) {
               <p className={styles.emptyDesc}>
                 We couldn't find any designs matching &ldquo;{query}&rdquo;. Check your spelling or explore our inaugural drop.
               </p>
-              <Link
+              <Link prefetch={false}
                 href="/collections/women"
                 onClick={handleClose}
                 className={styles.browseBtn}

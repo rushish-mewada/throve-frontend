@@ -108,7 +108,7 @@ export default function Header() {
         </button>
 
         {/* Logo */}
-        <Link href="/" className={styles.logoLink}>
+        <Link prefetch={false} href="/" className={styles.logoLink}>
           <Image 
             src="/assets/images/inline-logo.svg" 
             alt="Throve" 
@@ -120,31 +120,31 @@ export default function Header() {
 
         {/* Navigation */}
         <nav className={styles.nav}>
-          <Link
+          <Link prefetch={false}
             href="/women"
             className={isLinkActive('/women') ? styles.navLinkActive : styles.navLink}
           >
             Women
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/men"
             className={isLinkActive('/men') ? styles.navLinkActive : styles.navLink}
           >
             Men
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/sale"
             className={`${styles.navLinkSale} ${isLinkActive('/sale') ? styles.navLinkActive : ''}`}
           >
             Sale
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/new-arrival"
             className={isLinkActive('/new-arrival') ? styles.navLinkActive : styles.navLink}
           >
             New arrival
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/about"
             className={isLinkActive('/about') ? styles.navLinkActive : styles.navLink}
           >
@@ -166,7 +166,7 @@ export default function Header() {
             </svg>
           </button>
           
-          <Link 
+          <Link prefetch={false} 
             href={isLoggedIn ? "/account" : "/account/login"} 
             aria-label={isLoggedIn ? "My Account" : "Login"} 
             title={isLoggedIn ? "My Account" : "Login"} 
@@ -178,7 +178,7 @@ export default function Header() {
             </svg>
           </Link>
           
-          <Link href="/wishlist" aria-label="Wishlist" className={styles.iconBtn} style={{ position: 'relative' }}>
+          <Link prefetch={false} href="/wishlist" aria-label="Wishlist" className={styles.iconBtn} style={{ position: 'relative' }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
@@ -206,7 +206,7 @@ export default function Header() {
 
       {/* Floating Bottom Menu for Mobile View */}
       <nav className={styles.floatingBottomBar} aria-label="Mobile Navigation">
-        <Link 
+        <Link prefetch={false} 
           href="/" 
           className={`${styles.bottomNavItem} ${pathname === '/' ? styles.bottomNavItemActive : ''}`}
           aria-label="Home"
@@ -218,7 +218,7 @@ export default function Header() {
           <span className={styles.bottomNavLabel}>Home</span>
         </Link>
 
-        <Link 
+        <Link prefetch={false} 
           href="/collections" 
           className={`${styles.bottomNavItem} ${pathname?.startsWith('/collections') ? styles.bottomNavItemActive : ''}`}
           aria-label="Shop Collections"
@@ -245,7 +245,7 @@ export default function Header() {
           <span className={styles.bottomNavLabel}>Search</span>
         </button>
 
-        <Link 
+        <Link prefetch={false} 
           href="/wishlist" 
           className={`${styles.bottomNavItem} ${pathname === '/wishlist' ? styles.bottomNavItemActive : ''}`}
           aria-label="Wishlist"
@@ -302,23 +302,23 @@ export default function Header() {
             </div>
             
             <nav className={styles.mobileNav}>
-              <Link href="/women" className={styles.mobileNavLink} onClick={closeMenu}>Women</Link>
-              <Link href="/men" className={styles.mobileNavLink} onClick={closeMenu}>Men</Link>
-              <Link href="/sale" className={styles.mobileNavLinkSale} onClick={closeMenu}>Sale</Link>
-              <Link href="/new-arrival" className={styles.mobileNavLink} onClick={closeMenu}>New arrival</Link>
-              <Link href="/about" className={styles.mobileNavLink} onClick={closeMenu}>About us</Link>
+              <Link prefetch={false} href="/women" className={styles.mobileNavLink} onClick={closeMenu}>Women</Link>
+              <Link prefetch={false} href="/men" className={styles.mobileNavLink} onClick={closeMenu}>Men</Link>
+              <Link prefetch={false} href="/sale" className={styles.mobileNavLinkSale} onClick={closeMenu}>Sale</Link>
+              <Link prefetch={false} href="/new-arrival" className={styles.mobileNavLink} onClick={closeMenu}>New arrival</Link>
+              <Link prefetch={false} href="/about" className={styles.mobileNavLink} onClick={closeMenu}>About us</Link>
             </nav>
 
             <div className={styles.mobileMenuFooter}>
-              <Link 
+              <Link prefetch={false} 
                 href={isLoggedIn ? "/account" : "/account/login"} 
                 className={styles.mobileSecondaryLink} 
                 onClick={closeMenu}
               >
                 {isLoggedIn ? "My Account" : "Login"}
               </Link>
-              <Link href="/wishlist" className={styles.mobileSecondaryLink} onClick={closeMenu}>Wishlist</Link>
-              <Link href="/contact" className={styles.mobileSecondaryLink} onClick={closeMenu}>Contact Us</Link>
+              <Link prefetch={false} href="/wishlist" className={styles.mobileSecondaryLink} onClick={closeMenu}>Wishlist</Link>
+              <Link prefetch={false} href="/contact" className={styles.mobileSecondaryLink} onClick={closeMenu}>Contact Us</Link>
               <div className={styles.mobileSocials}>
                 <span className={styles.socialDot}>Ig</span>
                 <span className={styles.socialDot}>Fb</span>
@@ -359,7 +359,7 @@ export default function Header() {
               {cartItems.length === 0 ? (
                 <div style={{ padding: '48px 16px', textAlign: 'center', color: '#666666' }}>
                   <p style={{ fontSize: '1rem', marginBottom: '12px' }}>Your bag is currently empty.</p>
-                  <Link
+                  <Link prefetch={false}
                     href="/collections/women"
                     onClick={closeCart}
                     style={{ color: '#111111', fontWeight: 600, textDecoration: 'underline' }}

@@ -25,7 +25,7 @@ export default function AboutPage() {
             <p>
               We reject fleeting, disposable trends. Instead, our inaugural S/S 25 collection offers deliberate silhouettes, structured drape, and tactile fabrics that redefine contemporary occasionwear.
             </p>
-            <Link
+            <Link prefetch={false}
               href="/collections/new-arrivals"
               style={{
                 display: 'inline-block',

@@ -41,7 +41,7 @@ export default function WishlistGrid() {
           <p className={styles.emptyText}>
             Explore our inaugural S/S 25 collection and curate your personal selection of architectural silhouettes.
           </p>
-          <Link href="/collections" className={styles.exploreBtn}>
+          <Link prefetch={false} href="/collections" className={styles.exploreBtn}>
             <span>Explore Collections</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -72,7 +72,7 @@ export default function WishlistGrid() {
         {items.map((item) => (
           <div key={item.id} className={styles.card}>
             <div className={styles.imageContainer}>
-              <Link href={`/product/${item.handle}`} className={styles.imageLink}>
+              <Link prefetch={false} href={`/product/${item.handle}`} className={styles.imageLink}>
                 <Image
                   src={item.image}
                   alt={item.title}
@@ -100,7 +100,7 @@ export default function WishlistGrid() {
             <div className={styles.details}>
               <span className={styles.category}>{item.category}</span>
               <h3 className={styles.itemTitle}>
-                <Link href={`/product/${item.handle}`}>{item.title}</Link>
+                <Link prefetch={false} href={`/product/${item.handle}`}>{item.title}</Link>
               </h3>
 
               <div className={styles.priceRow}>

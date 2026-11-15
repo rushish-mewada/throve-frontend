@@ -67,7 +67,7 @@ export default async function ProductPage({ params }) {
       <nav aria-label="Breadcrumb" className={styles.breadcrumbs}>
         <ol className={styles.breadcrumbList}>
           <li className={styles.breadcrumbItem}>
-            <Link href="/" className={styles.breadcrumbLink}>
+            <Link prefetch={false} href="/" className={styles.breadcrumbLink}>
               Home
             </Link>
           </li>
@@ -77,7 +77,7 @@ export default async function ProductPage({ params }) {
           {product.category && (
             <>
               <li className={styles.breadcrumbItem}>
-                <Link
+                <Link prefetch={false}
                   href={`/collections/${product.category.toLowerCase() === 'men' ? 'men' : 'women'}`}
                   className={styles.breadcrumbLink}
                 >

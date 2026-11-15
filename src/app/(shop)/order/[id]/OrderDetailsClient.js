@@ -425,7 +425,7 @@ export default function OrderDetailsClient({ serverOrder, orderId }) {
                   >
                     {isPaying ? "Opening Payment..." : "Retry Payment"}
                   </button>
-                  <Link href="/" className={styles.outlineBtn}>
+                  <Link prefetch={false} href="/" className={styles.outlineBtn}>
                     Continue Shopping
                   </Link>
                 </>
@@ -439,16 +439,16 @@ export default function OrderDetailsClient({ serverOrder, orderId }) {
                   >
                     {isPaying ? "Opening Payment..." : "Complete Payment Now"}
                   </button>
-                  <Link href="/" className={styles.outlineBtn}>
+                  <Link prefetch={false} href="/" className={styles.outlineBtn}>
                     Continue Shopping
                   </Link>
                 </>
               ) : (
                 <>
-                  <Link href={`/track?id=${encodeURIComponent(activeOrder.id || orderId)}`} className={styles.outlineBtn}>
+                  <Link prefetch={false} href={`/track?id=${encodeURIComponent(activeOrder.id || orderId)}`} className={styles.outlineBtn}>
                     Track Shipment
                   </Link>
-                  <Link href="/" className={styles.primaryBtn}>
+                  <Link prefetch={false} href="/" className={styles.primaryBtn}>
                     Continue Shopping
                   </Link>
                 </>

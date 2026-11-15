@@ -7,7 +7,7 @@ export default function CollectionHeader({ category }) {
       <nav aria-label="Breadcrumb" className={styles.breadcrumbs}>
         <ol className={styles.breadcrumbList}>
           <li className={styles.breadcrumbItem}>
-            <Link href="/" className={styles.breadcrumbLink}>
+            <Link prefetch={false} href="/" className={styles.breadcrumbLink}>
               Home
             </Link>
           </li>

@@ -12,7 +12,7 @@ export default function ProductGrid({ title, products, seeAllLink, withoutTopBor
       <div className={styles.header}>
         <h2 className={styles.title}>{title}</h2>
         {seeAllLink && (
-          <Link href={seeAllLink} className={styles.seeAll}>
+          <Link prefetch={false} href={seeAllLink} className={styles.seeAll}>
             See All
           </Link>
         )}

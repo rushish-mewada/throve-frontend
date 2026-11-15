@@ -47,7 +47,7 @@ export default function CategorySection() {
       <div className={styles.container}>
         <div className={styles.grid}>
           {CATEGORIES.map((category) => (
-            <Link key={category.id} href={category.href} className={styles.categoryCard}>
+            <Link prefetch={false} key={category.id} href={category.href} className={styles.categoryCard}>
               <div className={styles.imageWrapper}>
                 <Image
                   src={category.image}

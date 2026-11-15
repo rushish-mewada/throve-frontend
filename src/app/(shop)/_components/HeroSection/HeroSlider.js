@@ -360,7 +360,7 @@ export default function HeroSlider({ products = [] }) {
                     style={{ top: hs.cardTop }}
                   >
                     <div className={styles.cardHeader}>
-                      <Link
+                      <Link prefetch={false}
                         href={hs.handle ? `/product/${hs.handle}` : '/collections/new-arrivals'}
                         className={styles.cardTitle}
                         style={{ textDecoration: 'none', color: 'inherit' }}
@@ -423,7 +423,7 @@ export default function HeroSlider({ products = [] }) {
                           />
                         ))}
                       </div>
-                      <Link
+                      <Link prefetch={false}
                         href={hs.handle ? `/product/${hs.handle}` : '/collections/new-arrivals'}
                         className={styles.priceContainer}
                         style={{ textDecoration: 'none', color: 'inherit' }}

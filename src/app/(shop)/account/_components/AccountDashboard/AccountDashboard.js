@@ -542,7 +542,7 @@ export default function AccountDashboard({
                   {orders.length === 0 ? (
                     <div style={{ textAlign: "center", padding: "40px 20px" }}>
                       <p style={{ color: "#78716c", fontSize: "14px", marginBottom: "16px" }}>You have not placed any orders yet.</p>
-                      <Link href="/collections" className={styles.primaryBtn} style={{ display: "inline-block", textDecoration: "none" }}>
+                      <Link prefetch={false} href="/collections" className={styles.primaryBtn} style={{ display: "inline-block", textDecoration: "none" }}>
                         Discover Collection
                       </Link>
                     </div>
@@ -680,7 +680,7 @@ export default function AccountDashboard({
 
                             <div className={styles.orderActionsGroup}>
                               {!statusConfig.isPendingPayment && !statusConfig.isFailedPayment && (
-                                <Link
+                                <Link prefetch={false}
                                   href={`/track?id=${encodeURIComponent(orderRef)}`}
                                   className={styles.secondaryTrackBtn}
                                 >
@@ -691,7 +691,7 @@ export default function AccountDashboard({
                                 </Link>
                               )}
 
-                              <Link
+                              <Link prefetch={false}
                                 href={`/order/${encodeURIComponent(orderRef)}${statusConfig.isPendingPayment || statusConfig.isFailedPayment ? '?action=pay' : ''}`}
                                 className={styles.primaryDetailsBtn}
                               >
@@ -803,7 +803,7 @@ export default function AccountDashboard({
                       </div>
                       <h3>No points activity yet</h3>
                       <p>Points earned from garment purchases and atelier privileges will appear here.</p>
-                      <Link href="/collections" className={styles.primaryBtn} style={{ textDecoration: 'none', marginTop: '12px' }}>
+                      <Link prefetch={false} href="/collections" className={styles.primaryBtn} style={{ textDecoration: 'none', marginTop: '12px' }}>
                         Explore Collection
                       </Link>
                     </div>
@@ -884,7 +884,7 @@ export default function AccountDashboard({
                     </div>
                     <h3>Your wishlist is empty</h3>
                     <p>Save items that you like in your wishlist.</p>
-                    <Link href="/collections" className={styles.primaryBtn} style={{ textDecoration: 'none' }}>Continue Shopping</Link>
+                    <Link prefetch={false} href="/collections" className={styles.primaryBtn} style={{ textDecoration: 'none' }}>Continue Shopping</Link>
                   </div>
                 ) : (
                   <div className={styles.orderList}>
@@ -941,7 +941,7 @@ export default function AccountDashboard({
                     </div>
                     <h3>No active coupons</h3>
                     <p>Exclusive promotional codes and seasonal vouchers will appear here when available.</p>
-                    <Link href="/collections" className={styles.primaryBtn} style={{ textDecoration: 'none' }}>
+                    <Link prefetch={false} href="/collections" className={styles.primaryBtn} style={{ textDecoration: 'none' }}>
                       Explore Collections
                     </Link>
                   </div>
@@ -1275,7 +1275,7 @@ export default function AccountDashboard({
                       <p>WhatsApp Concierge: +91 98926 91094</p>
                     </div>
                   </a>
-                  <Link
+                  <Link prefetch={false}
                     href="/policies/refunds"
                     className={styles.overviewCard}
                     style={{ textDecoration: 'none' }}
@@ -1290,7 +1290,7 @@ export default function AccountDashboard({
                       <p>Learn about 7-day easy returns</p>
                     </div>
                   </Link>
-                  <Link
+                  <Link prefetch={false}
                     href="/faq"
                     className={styles.overviewCard}
                     style={{ textDecoration: 'none' }}

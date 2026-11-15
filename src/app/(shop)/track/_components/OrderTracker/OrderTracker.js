@@ -319,7 +319,7 @@ export default function OrderTracker({
                   Direct Carrier Portal Tracking ↗
                 </a>
               )}
-              <Link href="/contact" className={styles.helpLink}>
+              <Link prefetch={false} href="/contact" className={styles.helpLink}>
                 Need Help with this Order?
               </Link>
             </div>

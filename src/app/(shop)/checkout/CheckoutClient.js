@@ -862,7 +862,7 @@ export default function CheckoutClient({ serverCustomer = null }) {
         <div style={{ textAlign: 'center', maxWidth: '440px', padding: '32px' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '8px', color: '#111' }}>Your Bag is Empty</h2>
           <p style={{ fontSize: '14px', color: '#666', marginBottom: '24px' }}>Add items to your bag before proceeding to checkout.</p>
-          <Link
+          <Link prefetch={false}
             href="/collections"
             style={{
               display: 'inline-block',
@@ -921,7 +921,7 @@ export default function CheckoutClient({ serverCustomer = null }) {
       {/* LEFT COLUMN: SHOPFLO CHECKOUT FORM & SAVED ADDRESS */}
       <div className={styles.leftCol}>
         <div className={styles.header}>
-          <Link href="/" className={styles.logoLink}>
+          <Link prefetch={false} href="/" className={styles.logoLink}>
             <Image 
               src="/assets/images/inline-logo.svg" 
               alt="Throve" 

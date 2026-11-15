@@ -130,7 +130,7 @@ export default function DeliveryTermsModal({ isOpen, onClose, config }) {
         </div>
 
         <div className={styles.modalFooter}>
-          <Link
+          <Link prefetch={false}
             href="/policies/shipping"
             className={styles.fullPolicyLink}
             onClick={onClose}

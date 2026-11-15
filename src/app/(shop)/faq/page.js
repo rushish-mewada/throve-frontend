@@ -43,10 +43,10 @@ export default async function FaqPage() {
             <p>Our dedicated support concierge is available Monday to Saturday, 10:00 AM – 7:00 PM IST.</p>
           </div>
           <div className={styles.bannerActions}>
-            <Link href="/contact" className={styles.contactBtn}>
+            <Link prefetch={false} href="/contact" className={styles.contactBtn}>
               Contact Concierge
             </Link>
-            <Link href="/track" className={styles.trackBtn}>
+            <Link prefetch={false} href="/track" className={styles.trackBtn}>
               Track Order
             </Link>
           </div>

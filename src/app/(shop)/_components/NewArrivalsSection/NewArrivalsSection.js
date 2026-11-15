@@ -71,7 +71,7 @@ export default function NewArrivalsSection({ products }) {
       <div className={styles.container}>
         <div className={styles.headerRow}>
           <h2 className={styles.title}>New Arrivals</h2>
-          <Link href="/collections/new-arrivals" className={styles.seeAllLink}>
+          <Link prefetch={false} href="/collections/new-arrivals" className={styles.seeAllLink}>
             See all
           </Link>
         </div>

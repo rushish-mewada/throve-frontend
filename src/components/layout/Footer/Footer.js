@@ -12,7 +12,7 @@ export default function Footer() {
         <p className={styles.ctaText}>
           Modern architectural tailoring engineered for contemporary silhouettes. Discover our inaugural collection.
         </p>
-        <Link href="/contact" className={styles.ctaButton}>Contact Us</Link>
+        <Link prefetch={false} href="/contact" className={styles.ctaButton}>Contact Us</Link>
       </div>
 
       {/* Main Footer Content */}
@@ -33,26 +33,26 @@ export default function Footer() {
         <div className={styles.linksContainer}>
           <div className={styles.linkGroup}>
             <h3 className={styles.linkHeading}>Shop</h3>
-            <Link href="/account" className={styles.linkItem}>My account</Link>
-            <Link href="/account/login" className={styles.linkItem}>Login</Link>
-            <Link href="/wishlist" className={styles.linkItem}>Wishlist</Link>
-            <Link href="/cart" className={styles.linkItem}>Cart</Link>
+            <Link prefetch={false} href="/account" className={styles.linkItem}>My account</Link>
+            <Link prefetch={false} href="/account/login" className={styles.linkItem}>Login</Link>
+            <Link prefetch={false} href="/wishlist" className={styles.linkItem}>Wishlist</Link>
+            <Link prefetch={false} href="/cart" className={styles.linkItem}>Cart</Link>
           </div>
           
           <div className={styles.linkGroup}>
             <h3 className={styles.linkHeading}>Information</h3>
-            <Link href="/shipping" className={styles.linkItem}>Shipping Policy</Link>
-            <Link href="/returns" className={styles.linkItem}>Returns & Refunds</Link>
-            <Link href="/cookies" className={styles.linkItem}>Cookies Policy</Link>
-            <Link href="/faq" className={styles.linkItem}>Frequently asked</Link>
+            <Link prefetch={false} href="/shipping" className={styles.linkItem}>Shipping Policy</Link>
+            <Link prefetch={false} href="/returns" className={styles.linkItem}>Returns & Refunds</Link>
+            <Link prefetch={false} href="/cookies" className={styles.linkItem}>Cookies Policy</Link>
+            <Link prefetch={false} href="/faq" className={styles.linkItem}>Frequently asked</Link>
           </div>
 
           <div className={styles.linkGroup}>
             <h3 className={styles.linkHeading}>Company</h3>
-            <Link href="/about" className={styles.linkItem}>About us</Link>
-            <Link href="/privacy" className={styles.linkItem}>Privacy Policy</Link>
-            <Link href="/terms" className={styles.linkItem}>Terms & Conditions</Link>
-            <Link href="/contact" className={styles.linkItem}>Contact Us</Link>
+            <Link prefetch={false} href="/about" className={styles.linkItem}>About us</Link>
+            <Link prefetch={false} href="/privacy" className={styles.linkItem}>Privacy Policy</Link>
+            <Link prefetch={false} href="/terms" className={styles.linkItem}>Terms & Conditions</Link>
+            <Link prefetch={false} href="/contact" className={styles.linkItem}>Contact Us</Link>
           </div>
         </div>
 

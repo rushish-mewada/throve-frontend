@@ -10,7 +10,7 @@ export default function NotFound() {
         <p className={styles.description}>
           The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
         </p>
-        <Link href="/" className={styles.primaryBtn}>
+        <Link prefetch={false} href="/" className={styles.primaryBtn}>
           Back to Homepage
         </Link>
       </div>
