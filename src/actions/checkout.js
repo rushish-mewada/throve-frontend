@@ -5,6 +5,7 @@ import { submitCheckout } from "@/lib/storefront/checkout";
 import { getCheckoutPaymentOptions } from "@/lib/storefront/config";
 import { verifyPaymentCallback } from "@/lib/storefront/payments";
 import { createOrderPaymentSession } from "@/lib/storefront/orders";
+import { getStorefrontCoupons } from "@/lib/storefront/coupons";
 
 /**
  * Server Action: Return active payment options published from admin settings.
@@ -291,3 +292,54 @@ export async function createOrderPaymentSessionAction(data = {}) {
     };
   }
 }
+
+/**
+ * Server Action: Validate promotional coupon against live database discounts.
+ *
+ * @param {string} rawCode
+ * @param {number} subtotalRupees
+ * @returns {Promise<{ valid: boolean, discountRupees?: number, label?: string, code?: string, freeShipping?: boolean, error?: string }>}
+ */
+export async function validateCouponAction(rawCode, subtotalRupees = 0) {
+  try {
+    const code = String(rawCode || "").trim().toUpperCase();
+    if (!code) {
+      return { valid: false, error: "Please enter a promotional code." };
+    }
+
+    const coupons = await getStorefrontCoupons();
+    const matched = coupons.find((c) => String(c.code || "").toUpperCase() === code);
+
+    if (!matched) {
+      return { valid: false, error: "Promotional code not found or inactive." };
+    }
+
+    const minSubtotal = (Number(matched.minSubtotalPaise) || 0) / 100;
+    if (subtotalRupees < minSubtotal) {
+      return {
+        valid: false,
+        error: `Minimum order value of ₹${minSubtotal.toLocaleString("en-IN")} required for ${matched.code}.`,
+      };
+    }
+
+    let discountRupees = 0;
+    if (matched.type === "percentage" && matched.percentage) {
+      discountRupees = Math.round(subtotalRupees * (matched.percentage / 100));
+    } else if (matched.type === "fixed" && matched.fixedAmountPaise) {
+      discountRupees = Math.min(subtotalRupees, Math.round(matched.fixedAmountPaise / 100));
+    } else if (matched.freeShipping) {
+      discountRupees = 0;
+    }
+
+    return {
+      valid: true,
+      code: matched.code,
+      discountRupees,
+      label: matched.title || `${matched.code} Applied`,
+      freeShipping: Boolean(matched.freeShipping),
+    };
+  } catch (err) {
+    return { valid: false, error: "Could not validate promotional code. Please try again." };
+  }
+}
+

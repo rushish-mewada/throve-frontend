@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useStore } from '@/context/StoreContext';
 import styles from './page.module.css';
-import { processCheckoutAction, initiateCashfreeCheckoutAction } from '@/actions/checkout';
+import { processCheckoutAction, initiateCashfreeCheckoutAction, validateCouponAction } from '@/actions/checkout';
 import { launchCashfreeCheckout } from '@/lib/cashfree';
 import CustomInput from '@/components/ui/CustomInput/CustomInput';
 import CustomSelect from '@/components/ui/CustomSelect/CustomSelect';
@@ -394,23 +394,28 @@ export default function CheckoutPage() {
     } catch {}
   };
 
-  // Handle Coupon Application
-  const handleApplyCoupon = (e) => {
+  // Handle Coupon Application via live database discounts
+  const handleApplyCoupon = async (e) => {
     e?.preventDefault?.();
     setCouponError('');
     const code = couponInput.trim().toUpperCase();
     if (!code) return;
 
-    if (code === 'THROVE10') {
-      const discount = Math.round(cartSubtotal * 0.1);
-      setAppliedCoupon({ code, discount, label: '10% Privilege Discount' });
-      setCouponInput('');
-    } else if (code === 'WELCOME500' || code === 'FIRST500') {
-      const discount = Math.min(500, cartSubtotal);
-      setAppliedCoupon({ code, discount, label: '₹500 Courtesy Discount' });
-      setCouponInput('');
-    } else {
-      setCouponError('Invalid coupon code. Try THROVE10 for 10% off.');
+    try {
+      const res = await validateCouponAction(code, cartSubtotal);
+      if (res.valid) {
+        setAppliedCoupon({
+          code: res.code,
+          discount: res.discountRupees || 0,
+          label: res.label || `${res.code} Applied`,
+          freeShipping: Boolean(res.freeShipping),
+        });
+        setCouponInput('');
+      } else {
+        setCouponError(res.error || 'Invalid promotional code.');
+      }
+    } catch {
+      setCouponError('Could not validate promotional code. Please try again.');
     }
   };
 

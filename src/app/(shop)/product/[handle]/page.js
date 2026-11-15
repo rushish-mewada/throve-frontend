@@ -5,7 +5,6 @@ import ProductInfo from './_components/ProductInfo/ProductInfo';
 import ProductSpecsSection from './_components/ProductSpecsSection/ProductSpecsSection';
 import ProductGrid from './_components/ProductGrid/ProductGrid';
 import ProductReviews from './_components/ProductReviews/ProductReviews';
-import { getProductByHandle, LAUNCH_PRODUCTS } from '@/lib/catalog';
 import { getProduct, getProducts } from '@/lib/storefront/products';
 import { getStorefrontConfig } from '@/lib/storefront/config';
 import { getReviewsForProduct } from '@/lib/storefront/reviews';
@@ -36,10 +35,6 @@ export default async function ProductPage({ params }) {
   }
 
   if (!product) {
-    product = getProductByHandle(handle);
-  }
-
-  if (!product) {
     notFound();
   }
 
@@ -47,7 +42,7 @@ export default async function ProductPage({ params }) {
     initialReviews = await getReviewsForProduct(product.handle).catch(() => []);
   }
 
-  const sourcePool = catalogPool.length > 0 ? catalogPool : LAUNCH_PRODUCTS;
+  const sourcePool = Array.isArray(catalogPool) ? catalogPool : [];
 
   // Dynamically match related items within the same category
   const categoryMatches = sourcePool.filter(

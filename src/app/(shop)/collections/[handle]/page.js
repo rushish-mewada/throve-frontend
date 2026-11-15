@@ -1,6 +1,5 @@
 import CollectionHeader from './_components/CollectionHeader/CollectionHeader';
 import CollectionClient from './_components/CollectionClient/CollectionClient';
-import { LAUNCH_PRODUCTS } from '@/lib/catalog';
 import { getProducts } from '@/lib/storefront/products';
 import styles from './page.module.css';
 
@@ -115,7 +114,7 @@ export default async function CollectionPage({ params }) {
     liveProducts = [];
   }
 
-  const sourceProducts = liveProducts.length > 0 ? liveProducts : LAUNCH_PRODUCTS;
+  const sourceProducts = Array.isArray(liveProducts) ? liveProducts : [];
   const configs = buildCollectionsConfig(sourceProducts);
   const collectionData = configs[rawHandle] || configs.women;
 

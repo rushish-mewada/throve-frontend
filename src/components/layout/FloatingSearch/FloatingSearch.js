@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { LAUNCH_PRODUCTS } from "@/lib/catalog";
+import { searchProductsAction } from "@/actions/search";
 import styles from "./FloatingSearch.module.css";
 
 const TRENDING_SEARCHES = [
@@ -52,74 +52,34 @@ export default function FloatingSearch({ isOpen, onClose }) {
     }
   }, [isOpen]);
 
-  // Filter products in real time with precision relevance scoring
-  const results = useMemo(() => {
-    const raw = query.trim().toLowerCase();
-    if (!raw) return [];
+  const [results, setResults] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
 
-    // Split query into tokens (e.g. "mandarin shirt" -> ["mandarin", "shirt"])
-    const tokens = raw.split(/\s+/).filter(Boolean);
+  useEffect(() => {
+    const raw = query.trim();
+    if (!raw) {
+      setResults([]);
+      setIsSearching(false);
+      return;
+    }
 
-    // Score each product hierarchically
-    const scored = LAUNCH_PRODUCTS.map((product) => {
-      const title = (product.title || "").toLowerCase();
-      const category = (product.category || "").toLowerCase();
-      const subcategory = (product.subcategory || "").toLowerCase();
-      const handle = (product.handle || "").toLowerCase();
-      const collection = (product.collection || "").toLowerCase();
-      const colors = (product.colors || []).map((c) => c.name || "").join(" ").toLowerCase();
-      const desc = (product.description || "").toLowerCase();
-
-      // Word boundary helper to prevent substring collisions (e.g. "women" matching "men")
-      const matchesWord = (text, token) => {
-        if (token === "men") return category === "men" || new RegExp("\\bmen\\b", "i").test(text);
-        if (token === "women") return category === "women" || new RegExp("\\bwomen\\b", "i").test(text);
-        return new RegExp(`\\b${token}`, "i").test(text);
-      };
-
-      let score = 0;
-
-      // 1. Exact phrase match in Title (Highest relevance: 100)
-      if (title.includes(raw)) {
-        score = 100;
+    let active = true;
+    setIsSearching(true);
+    const timer = setTimeout(async () => {
+      try {
+        const matches = await searchProductsAction(raw);
+        if (active) setResults(matches);
+      } catch {
+        if (active) setResults([]);
+      } finally {
+        if (active) setIsSearching(false);
       }
-      // 2. All tokens appear in Title (High relevance: 90)
-      else if (tokens.every((t) => matchesWord(title, t))) {
-        score = 90;
-      }
-      // 3. Category, Subcategory, or Handle match (e.g. "shirt", "dress", "trousers", "men", "women") (Relevance: 80)
-      else if (tokens.every((t) => matchesWord(`${category} ${subcategory} ${handle} ${collection}`, t))) {
-        score = 80;
-      }
-      // 4. Combined title & category / subcategory tokens (Relevance: 75)
-      else if (tokens.every((t) => matchesWord(`${title} ${category} ${subcategory}`, t))) {
-        score = 75;
-      }
-      // 5. Color match (e.g. "navy", "blush", "pink", "brown", "cream") (Relevance: 70)
-      else if (tokens.every((t) => matchesWord(colors, t))) {
-        score = 70;
-      }
-      // 6. Discrete whole word match in description (Fallback: 40)
-      else {
-        const descMatch = tokens.every((t) => matchesWord(desc, t));
-        if (descMatch) {
-          score = 40;
-        }
-      }
+    }, 200);
 
-      return { product, score };
-    });
-
-    const validMatches = scored.filter((item) => item.score > 0);
-    // If high-confidence matches (score >= 70) exist, only return those to prevent false positives from generic description text
-    const hasHighConfidence = validMatches.some((item) => item.score >= 70);
-    const filtered = hasHighConfidence
-      ? validMatches.filter((item) => item.score >= 70)
-      : validMatches;
-
-    return filtered
-      .sort((a, b) => b.score - a.score)
-      .map((item) => item.product);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, [query]);
 
   if (!isOpen && !isClosing) return null;
