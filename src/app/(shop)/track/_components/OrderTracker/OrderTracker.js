@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import Skeleton from '@/components/ui/Skeleton/Skeleton';
 import { trackOrderAction } from '@/actions/tracking';
 import styles from './OrderTracker.module.css';
 
@@ -207,11 +208,23 @@ export default function OrderTracker({
 
       {/* Loading Skeleton */}
       {isLoading && (
-        <div className={styles.loadingCard}>
-          <div className={styles.spinnerDark} />
-          <p className={styles.loadingText}>
-            Connecting to Shiprocket Multi-Carrier Hub &amp; fetching live telemetry...
-          </p>
+        <div style={{ padding: "28px", border: "1px solid #f0f0f0", borderRadius: "12px", background: "#ffffff", display: "flex", flexDirection: "column", gap: "20px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <Skeleton width="180px" height="20px" />
+            <Skeleton width="110px" height="24px" variant="pill" />
+          </div>
+          <Skeleton width="100%" height="8px" variant="pill" />
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "8px" }}>
+            {Array.from({ length: 4 }).map((_, idx) => (
+              <div key={idx} style={{ display: "flex", gap: "16px", alignItems: "center" }}>
+                <Skeleton width="18px" height="18px" variant="circle" />
+                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <Skeleton width="55%" height="13px" />
+                  <Skeleton width="28%" height="10px" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

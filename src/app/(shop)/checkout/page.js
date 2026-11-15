@@ -10,6 +10,7 @@ import { processCheckoutAction, initiateCashfreeCheckoutAction, validateCouponAc
 import { launchCashfreeCheckout } from '@/lib/cashfree';
 import CustomInput from '@/components/ui/CustomInput/CustomInput';
 import CustomSelect from '@/components/ui/CustomSelect/CustomSelect';
+import Skeleton from '@/components/ui/Skeleton/Skeleton';
 import { UpiIcon, GPayIcon, PhonePeIcon, RuPayIcon, MastercardIcon, VisaIcon, CashfreeIcon, CodIcon } from '@/components/ui/PaymentIcons';
 
 const INDIAN_STATES = [
@@ -818,12 +819,22 @@ export default function CheckoutPage() {
 
   if (!isMounted) {
     return (
-      <main className={styles.checkoutLayout} style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ textAlign: 'center', maxWidth: '440px', padding: '32px' }}>
-          <div className={styles.spinner} style={{ margin: '0 auto 16px', borderColor: '#e5e5e5', borderTopColor: '#111', width: '32px', height: '32px' }} />
-          <h2 style={{ fontSize: '15px', fontWeight: 500, color: '#111', margin: 0, letterSpacing: '0.04em' }}>
-            Preparing your checkout...
-          </h2>
+      <main className={styles.checkoutLayout} style={{ minHeight: '60vh', padding: '32px 20px', maxWidth: '1280px', margin: '0 auto' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '28px' }}>
+          <div style={{ padding: '24px', border: '1px solid #f0f0f0', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <Skeleton width="180px" height="20px" />
+            <Skeleton width="100%" height="44px" style={{ borderRadius: '6px' }} />
+            <Skeleton width="100%" height="44px" style={{ borderRadius: '6px' }} />
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <Skeleton width="100%" height="44px" style={{ borderRadius: '6px' }} />
+              <Skeleton width="100%" height="44px" style={{ borderRadius: '6px' }} />
+            </div>
+          </div>
+          <div style={{ padding: '24px', border: '1px solid #f0f0f0', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <Skeleton width="160px" height="20px" />
+            <Skeleton width="100%" height="52px" style={{ borderRadius: '6px' }} />
+            <Skeleton width="100%" height="52px" style={{ borderRadius: '6px' }} />
+          </div>
         </div>
       </main>
     );

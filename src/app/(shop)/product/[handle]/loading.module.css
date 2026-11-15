@@ -1,0 +1,118 @@
+.pdpSkeleton {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 740px) {
+  .mainGrid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: start;
+  }
+}
+
+.galleryCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mainImage {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+}
+
+.thumbsRow {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.thumbItem {
+  width: 72px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.titleArea {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.descBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.swatchGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swatches {
+  display: flex;
+  gap: 10px;
+}
+
+.swatchCircle {
+  width: 28px;
+  height: 28px;
+}
+
+.sizeGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sizeList {
+  display: flex;
+  gap: 10px;
+}
+
+.sizePill {
+  width: 52px;
+  height: 42px;
+  border-radius: 6px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ctaBtn {
+  height: 50px;
+  border-radius: 6px;
+}
