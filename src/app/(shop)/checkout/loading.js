@@ -1,25 +1,136 @@
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
+import styles from "./page.module.css";
 
+/**
+ * Pixel-Perfect Checkout Skeletal Loading State
+ * Matches the exact 58%/42% split layout, leftCol address/payment forms,
+ * and rightCol sticky order summary from page.module.css.
+ */
 export default function CheckoutLoading() {
   return (
-    <div style={{ maxWidth: "1280px", margin: "32px auto", padding: "0 20px 80px", display: "grid", gridTemplateColumns: "1fr", gap: "36px" }} aria-label="Preparing checkout session...">
-      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-        {/* Contact & Shipping Shimmers */}
-        <div style={{ padding: "24px", border: "1px solid #f0f0f0", borderRadius: "10px", display: "flex", flexDirection: "column", gap: "16px" }}>
-          <Skeleton width="180px" height="20px" />
-          <Skeleton width="100%" height="44px" style={{ borderRadius: "6px" }} />
-          <Skeleton width="100%" height="44px" style={{ borderRadius: "6px" }} />
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
-            <Skeleton width="100%" height="44px" style={{ borderRadius: "6px" }} />
-            <Skeleton width="100%" height="44px" style={{ borderRadius: "6px" }} />
+    <div className={styles.checkoutLayout} aria-label="Preparing secure checkout session...">
+      {/* Left Column: Form & Steps */}
+      <div className={styles.leftCol}>
+        <div className={styles.header}>
+          <div className={styles.logoLink}>
+            <Skeleton width="110px" height="26px" />
+          </div>
+          <div className={styles.securityBadge}>
+            <Skeleton width="12px" height="12px" variant="circle" />
+            <Skeleton width="140px" height="12px" variant="pill" />
           </div>
         </div>
 
-        {/* Payment Methods Shimmer */}
-        <div style={{ padding: "24px", border: "1px solid #f0f0f0", borderRadius: "10px", display: "flex", flexDirection: "column", gap: "14px" }}>
-          <Skeleton width="160px" height="20px" />
-          <Skeleton width="100%" height="52px" style={{ borderRadius: "6px" }} />
-          <Skeleton width="100%" height="52px" style={{ borderRadius: "6px" }} />
+        <div className={styles.checkoutForm}>
+          {/* Step 1: Contact & Delivery Address Block */}
+          <div className={styles.sectionBlock}>
+            <div className={styles.sectionHeading}>
+              <div className={styles.headingLeft}>
+                <span className={styles.stepPill}>1</span>
+                <span>Contact &amp; Delivery Address</span>
+              </div>
+            </div>
+
+            <div className={styles.formGrid}>
+              <div className={styles.fullWidth}>
+                <Skeleton width="100%" height="46px" style={{ borderRadius: "6px" }} />
+              </div>
+              <div>
+                <Skeleton width="100%" height="46px" style={{ borderRadius: "6px" }} />
+              </div>
+              <div>
+                <Skeleton width="100%" height="46px" style={{ borderRadius: "6px" }} />
+              </div>
+              <div className={styles.fullWidth}>
+                <Skeleton width="100%" height="46px" style={{ borderRadius: "6px" }} />
+              </div>
+              <div>
+                <Skeleton width="100%" height="46px" style={{ borderRadius: "6px" }} />
+              </div>
+              <div>
+                <Skeleton width="100%" height="46px" style={{ borderRadius: "6px" }} />
+              </div>
+            </div>
+          </div>
+
+          {/* Step 2: Shipping Method */}
+          <div className={styles.sectionBlock}>
+            <div className={styles.sectionHeading}>
+              <div className={styles.headingLeft}>
+                <span className={styles.stepPill}>2</span>
+                <span>Express Delivery</span>
+              </div>
+            </div>
+            <div className={styles.shippingBanner}>
+              <div className={styles.shippingInfo}>
+                <Skeleton width="16px" height="16px" variant="circle" />
+                <Skeleton width="210px" height="13px" variant="pill" />
+              </div>
+              <span className={styles.shippingPrice}>FREE</span>
+            </div>
+          </div>
+
+          {/* Step 3: Payment Method */}
+          <div className={styles.sectionBlock}>
+            <div className={styles.sectionHeading}>
+              <div className={styles.headingLeft}>
+                <span className={styles.stepPill}>3</span>
+                <span>Payment Method</span>
+              </div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <Skeleton width="100%" height="52px" style={{ borderRadius: "6px" }} />
+              <Skeleton width="100%" height="52px" style={{ borderRadius: "6px" }} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Column: Order Summary */}
+      <div className={styles.rightCol}>
+        <div style={{ maxWidth: "440px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "20px" }}>
+          <h2 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1c1917", margin: 0, paddingBottom: "12px", borderBottom: "1px solid #e7e5e4" }}>
+            Order Summary
+          </h2>
+
+          {/* Item Row Preview */}
+          <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
+            <Skeleton width="64px" height="78px" style={{ borderRadius: "6px", flexShrink: 0 }} />
+            <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "6px" }}>
+              <Skeleton width="75%" height="14px" />
+              <Skeleton width="45%" height="11px" />
+            </div>
+            <Skeleton width="55px" height="15px" />
+          </div>
+
+          {/* Coupon Input */}
+          <div className={styles.couponCard}>
+            <div className={styles.couponInput} style={{ background: "#f5f5f4" }}>
+              <Skeleton width="80px" height="14px" />
+            </div>
+            <div className={styles.couponButton} style={{ opacity: 0.7, pointerEvents: "none" }}>
+              Apply
+            </div>
+          </div>
+
+          {/* Cost Breakdown */}
+          <div className={styles.costBreakdown}>
+            <div className={styles.costRow}>
+              <span>Subtotal</span>
+              <Skeleton width="60px" height="14px" />
+            </div>
+            <div className={styles.costRow}>
+              <span>Shipping</span>
+              <span style={{ color: "#166534", fontWeight: 600, fontSize: "0.85rem" }}>FREE</span>
+            </div>
+            <div className={styles.costRow}>
+              <span>Estimated GST</span>
+              <Skeleton width="50px" height="14px" />
+            </div>
+          </div>
+
+          {/* Place Order CTA Skeleton */}
+          <Skeleton width="100%" height="50px" style={{ borderRadius: "6px" }} />
         </div>
       </div>
     </div>
