@@ -8,7 +8,6 @@ export default function QuickSizeModal({
   isOpen,
   onClose,
   product,
-  variants = [],
   selectedSize,
   onSelectSize,
   onConfirm,
@@ -34,17 +33,15 @@ export default function QuickSizeModal({
     ? (typeof product.images[0] === 'string' ? product.images[0] : (product.images[0]?.url || ''))
     : '';
 
-  const safeVariants = Array.isArray(variants) && variants.length > 0
-    ? variants
-    : Array.isArray(product?.variants) && product.variants.length > 0
-      ? product.variants
-      : Array.isArray(product?.sizes) && product.sizes.length > 0
-        ? product.sizes.map((s, idx) => ({ id: `sz-${idx}`, name: s, inStock: true }))
-        : [
-            { id: 'v-s', name: 'S', inStock: true },
-            { id: 'v-m', name: 'M', inStock: true },
-            { id: 'v-l', name: 'L', inStock: true },
-          ];
+  const safeVariants = Array.isArray(product?.variants) && product.variants.length > 0
+    ? product.variants
+    : Array.isArray(product?.sizes) && product.sizes.length > 0
+      ? product.sizes.map((s, idx) => ({ id: `sz-${idx}`, name: s, inStock: true }))
+      : [
+        { id: 'v-s', name: 'S', inStock: true },
+        { id: 'v-m', name: 'M', inStock: true },
+        { id: 'v-l', name: 'L', inStock: true },
+      ];
 
   const handleSizeClick = (v) => {
     const rawLabel = v.name || v.title || 'M';
@@ -58,7 +55,7 @@ export default function QuickSizeModal({
     <div className={styles.modalOverlay} onClick={onClose} role="dialog" aria-modal="true">
       <div className={`${styles.modalCard} ${styles.quickSizeCard}`} onClick={(e) => e.stopPropagation()}>
         <div className={styles.modalHandle} aria-hidden="true" />
-        
+
         {/* Header with Product Preview */}
         <div className={styles.quickSizeHeader}>
           <div className={styles.quickSizeProdRow}>

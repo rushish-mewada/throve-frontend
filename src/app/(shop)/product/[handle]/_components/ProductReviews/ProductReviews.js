@@ -87,18 +87,14 @@ export default function ProductReviews({
     }
   }, [productHandle, initialReviews]);
 
-  // 2. Automatically check verification eligibility when user logs in or page loads
-  useEffect(() => {
-    let isCancelled = false;
+  // 2. On-demand verification triggered only when user clicks "Verify Purchase to Review"
+  const handleToggleVerify = async () => {
+    if (showManualVerify) {
+      setShowManualVerify(false);
+      return;
+    }
 
-    async function checkEligibility() {
-      if (!isLoggedIn && !user) {
-        setIsEligibleToReview(false);
-        setEligibilityData(null);
-        setEligibilityChecked(true);
-        return;
-      }
-
+    if (isLoggedIn && user && !eligibilityChecked) {
       setIsVerifyingEligibility(true);
       try {
         const res = await verifyReviewEligibilityAction({
@@ -106,59 +102,25 @@ export default function ProductReviews({
           phone: user?.phone,
           email: user?.email,
         });
-
-        if (!isCancelled) {
-          if (res.eligible) {
-            setIsEligibleToReview(true);
-            setEligibilityData(res);
-            if (res.customerName && !formName) {
-              setFormName(res.customerName);
-            }
-          } else {
-            // Also check if user recently ordered in this browser session
-            try {
-              const lastOrder = localStorage.getItem('throve_last_order');
-              if (lastOrder) {
-                const parsedOrder = JSON.parse(lastOrder);
-                if (parsedOrder?.id) {
-                  const checkGuestOrder = await verifyReviewEligibilityAction({
-                    productHandle,
-                    orderId: parsedOrder.id,
-                  });
-                  if (checkGuestOrder.eligible) {
-                    setIsEligibleToReview(true);
-                    setEligibilityData(checkGuestOrder);
-                    if (checkGuestOrder.customerName && !formName) {
-                      setFormName(checkGuestOrder.customerName);
-                    }
-                    return;
-                  }
-                }
-              }
-            } catch { }
-
-            setIsEligibleToReview(false);
-            setEligibilityData(res);
+        setEligibilityChecked(true);
+        if (res?.eligible) {
+          setIsEligibleToReview(true);
+          setEligibilityData(res);
+          if (res.customerName && !formName) {
+            setFormName(res.customerName);
           }
+          setShowReviewForm(true);
+          return;
         }
-      } catch (e) {
-        if (!isCancelled) {
-          setIsEligibleToReview(false);
-        }
+      } catch {
+        // Fall back to manual verification below
       } finally {
-        if (!isCancelled) {
-          setIsVerifyingEligibility(false);
-          setEligibilityChecked(true);
-        }
+        setIsVerifyingEligibility(false);
       }
     }
 
-    checkEligibility();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [productHandle, isLoggedIn, user]);
+    setShowManualVerify(true);
+  };
 
   // 3. Handle manual verification with Order ID & Phone
   const handleManualVerify = async (e) => {
@@ -401,15 +363,10 @@ export default function ProductReviews({
               <button
                 type="button"
                 className={styles.writeReviewBtn}
-                onClick={() => {
-                  if (!isLoggedIn) {
-                    setShowManualVerify(true);
-                  } else {
-                    setShowManualVerify(!showManualVerify);
-                  }
-                }}
+                onClick={handleToggleVerify}
+                disabled={isVerifyingEligibility}
               >
-                {showManualVerify ? 'Close Verification' : 'Verify Purchase to Review'}
+                {isVerifyingEligibility ? 'Verifying...' : showManualVerify ? 'Close Verification' : 'Verify Purchase to Review'}
               </button>
             )}
           </div>
@@ -754,9 +711,10 @@ export default function ProductReviews({
                 <button
                   type="button"
                   className={styles.writeReviewBtn}
-                  onClick={() => setShowManualVerify(true)}
+                  onClick={handleToggleVerify}
+                  disabled={isVerifyingEligibility}
                 >
-                  Verify Purchase to Review
+                  {isVerifyingEligibility ? 'Verifying...' : 'Verify Purchase to Review'}
                 </button>
               )}
 

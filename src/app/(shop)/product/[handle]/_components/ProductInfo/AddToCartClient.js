@@ -185,20 +185,10 @@ export default function AddToCartClient({ variants = [], colors = [], product, c
     };
   }, []);
 
-  const isSizeObject = (val) => Boolean(
-    val &&
-    typeof val === 'object' &&
-    ('name' in val || 'title' in val || 'id' in val) &&
-    !val.nativeEvent &&
-    !val.target
-  );
-
   const handleAddToCart = (sizeOverride = null) => {
-    const sizeToUse = isSizeObject(sizeOverride) ? sizeOverride : selectedSize;
+    const sizeToUse = sizeOverride || selectedSize;
     if (!sizeToUse) {
       setSizeError(true);
-      setQuickSizeAction('cart');
-      setIsQuickSizeOpen(true);
       if (actionsRef.current) {
         actionsRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -216,11 +206,9 @@ export default function AddToCartClient({ variants = [], colors = [], product, c
   };
 
   const handleCheckoutNow = (sizeOverride = null) => {
-    const sizeToUse = isSizeObject(sizeOverride) ? sizeOverride : selectedSize;
+    const sizeToUse = sizeOverride || selectedSize;
     if (!sizeToUse) {
       setSizeError(true);
-      setQuickSizeAction('buy');
-      setIsQuickSizeOpen(true);
       if (actionsRef.current) {
         actionsRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -329,7 +317,7 @@ export default function AddToCartClient({ variants = [], colors = [], product, c
         <button
           type="button"
           className={styles.addToCartBtn}
-          onClick={() => handleAddToCart()}
+          onClick={handleAddToCart}
           disabled={isAdding}
           style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
@@ -364,7 +352,7 @@ export default function AddToCartClient({ variants = [], colors = [], product, c
         <button
           type="button"
           className={styles.checkoutNowBtn}
-          onClick={() => handleCheckoutNow()}
+          onClick={handleCheckoutNow}
           disabled={isCheckingOut}
           style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
@@ -587,7 +575,6 @@ export default function AddToCartClient({ variants = [], colors = [], product, c
         isOpen={isQuickSizeOpen}
         onClose={() => setIsQuickSizeOpen(false)}
         product={product}
-        variants={safeVariants}
         selectedSize={selectedSize}
         onSelectSize={(sz) => {
           setSelectedSize(sz);
