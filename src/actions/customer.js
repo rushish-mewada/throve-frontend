@@ -194,3 +194,32 @@ export async function deleteCustomerAddressAction(addressId) {
     return { ok: false, error: err.message || "Failed to delete address." };
   }
 }
+
+/**
+ * Server action to look up real loyalty points and tier for a customer phone.
+ *
+ * @param {string} phone
+ * @returns {Promise<{ ok: boolean, points: number, pointsFormatted?: string, tier?: string, name?: string, email?: string }>}
+ */
+export async function getCustomerLoyaltyAction(phone) {
+  try {
+    const cleanPhone = (phone || "").replace(/[^0-9]/g, "").slice(-10);
+    if (!cleanPhone || cleanPhone.length !== 10) {
+      return { ok: false, points: 0 };
+    }
+    const customer = await getCustomerProfile(cleanPhone);
+    if (!customer) {
+      return { ok: false, points: 0 };
+    }
+    return {
+      ok: true,
+      points: Number(customer.points) || 0,
+      pointsFormatted: customer.pointsFormatted || `${Number(customer.points) || 0} Pts`,
+      tier: customer.tier || "THROVE MEMBER",
+      name: customer.name || "",
+      email: customer.email || "",
+    };
+  } catch {
+    return { ok: false, points: 0 };
+  }
+}

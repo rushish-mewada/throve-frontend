@@ -113,6 +113,12 @@ export default function CheckoutLoading() {
             </div>
           </div>
 
+          {/* Loyalty Toggle Skeleton */}
+          <div style={{ height: "46px", background: "#fafaf9", border: "1px solid #e7e5e4", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px" }}>
+            <Skeleton width="230px" height="14px" />
+            <Skeleton width="40px" height="22px" variant="pill" />
+          </div>
+
           {/* Cost Breakdown */}
           <div className={styles.costBreakdown}>
             <div className={styles.costRow}>

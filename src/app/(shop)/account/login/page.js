@@ -79,6 +79,8 @@ function LoginFormContent() {
           phone: `+91 ${cleanPhone}`,
           email: cust.email,
           tier: cust.tier || 'Throve Member',
+          points: Number(cust.points) || 0,
+          pointsFormatted: cust.pointsFormatted || `${Number(cust.points) || 0} Pts`,
         });
         document.cookie = `throve_customer_session=${cleanPhone}; path=/; max-age=604800; SameSite=Lax`;
         window.location.href = redirectTarget;
@@ -128,6 +130,8 @@ function LoginFormContent() {
         phone: `+91 ${cleanPhone}`,
         email: email.trim().toLowerCase(),
         tier: 'Throve Member',
+        points: 0,
+        pointsFormatted: '0 Pts',
       });
 
       window.location.href = redirectTarget;

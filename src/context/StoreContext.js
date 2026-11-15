@@ -183,11 +183,17 @@ export function StoreProvider({ children }) {
   };
 
   const loginUser = (userData) => {
-    const customer = userData || {
+    const customer = userData ? {
+      ...userData,
+      points: Number(userData.points) || 0,
+      pointsFormatted: userData.pointsFormatted || `${Number(userData.points) || 0} Pts`,
+    } : {
       name: 'Client',
       phone: '+91 98926 91094',
       email: '',
-      tier: 'Throve Member'
+      tier: 'Throve Member',
+      points: 0,
+      pointsFormatted: '0 Pts',
     };
     setUser(customer);
     try {
@@ -195,6 +201,16 @@ export function StoreProvider({ children }) {
       const cleanPhone = (customer.phone || "").replace(/[^0-9]/g, "").slice(-10);
       document.cookie = `throve_customer_session=${cleanPhone || "active"}; path=/; max-age=604800; SameSite=Lax`;
     } catch {}
+  };
+
+  const updateUser = (fields) => {
+    setUser((prev) => {
+      const updated = { ...(prev || {}), ...fields };
+      try {
+        localStorage.setItem('throve_customer', JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
   };
 
   const logoutUser = () => {
@@ -250,6 +266,7 @@ export function StoreProvider({ children }) {
         user,
         isLoggedIn: !!user,
         loginUser,
+        updateUser,
         logoutUser,
       }}
     >
