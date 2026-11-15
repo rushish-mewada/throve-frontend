@@ -17,7 +17,7 @@ export default async function AccountPage() {
   // Extract customer phone identifier from session cookie
   let rawPhone = session.value;
   if (rawPhone === "active") {
-    rawPhone = "9892691094";
+    rawPhone = "8369635633";
   }
   const cleanPhone = rawPhone.replace(/[^0-9]/g, "").slice(-10);
 

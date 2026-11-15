@@ -22,7 +22,7 @@ export default async function TrackOrderPage({ searchParams }) {
 
   if (session?.value) {
     let rawPhone = session.value;
-    if (rawPhone === "active") rawPhone = "9892691094";
+    if (rawPhone === "active") rawPhone = "8369635633";
     const cleanPhone = rawPhone.replace(/[^0-9]/g, "").slice(-10);
 
     if (cleanPhone) {

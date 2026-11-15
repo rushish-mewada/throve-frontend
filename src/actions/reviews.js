@@ -20,7 +20,7 @@ export async function verifyReviewEligibilityAction({ productHandle, orderId, ph
     const sessionCookie = cookieStore.get("throve_customer_session")?.value;
 
     const rawPhone = (phone || sessionCookie || "").trim();
-    const cleanPhone = rawPhone === "active" ? "9892691094" : rawPhone.replace(/[^0-9]/g, "").slice(-10);
+    const cleanPhone = rawPhone === "active" ? "8369635633" : rawPhone.replace(/[^0-9]/g, "").slice(-10);
 
     // 1. If explicit Order ID is provided, check that specific order directly
     if (orderId && orderId.trim()) {

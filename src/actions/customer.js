@@ -53,7 +53,7 @@ export async function completeFirstLoginAction({ phone, name, email }) {
   try {
     const cookieStore = await cookies();
     const sessionVal = cookieStore.get("throve_customer_session")?.value;
-    const rawPhone = phone || (sessionVal === "active" ? "9892691094" : sessionVal) || "";
+    const rawPhone = phone || (sessionVal === "active" ? "8369635633" : sessionVal) || "";
     const cleanPhone = rawPhone.replace(/[^0-9]/g, "").slice(-10);
     const cleanName = String(name || "").trim();
     const cleanEmail = String(email || "").trim().toLowerCase();
@@ -107,7 +107,7 @@ export async function updateCustomerProfileAction({ name, email, avatarUrl }) {
       return { ok: false, error: "Authentication session expired. Please log in again." };
     }
     if (rawPhone === "active") {
-      rawPhone = "9892691094";
+      rawPhone = "8369635633";
     }
 
     const cleanPhone = rawPhone.replace(/[^0-9]/g, "").slice(-10);
@@ -138,7 +138,7 @@ export async function saveCustomerAddressAction(data) {
     if (!rawPhone) {
       return { ok: false, error: "Authentication session expired. Please log in again." };
     }
-    if (rawPhone === "active") rawPhone = "9892691094";
+    if (rawPhone === "active") rawPhone = "8369635633";
     const cleanPhone = rawPhone.replace(/[^0-9]/g, "").slice(-10);
 
     const nameParts = String(data.name || "").trim().split(/\s+/);
@@ -186,7 +186,7 @@ export async function deleteCustomerAddressAction(addressId) {
     if (!rawPhone) {
       return { ok: false, error: "Authentication session expired. Please log in again." };
     }
-    if (rawPhone === "active") rawPhone = "9892691094";
+    if (rawPhone === "active") rawPhone = "8369635633";
     const cleanPhone = rawPhone.replace(/[^0-9]/g, "").slice(-10);
 
     return await deleteCustomerAddress({ addressId, phone: cleanPhone });

@@ -470,8 +470,8 @@ export default function CheckoutClient({ serverCustomer = null }) {
     }
   }, [isMounted, cartItems, router]);
 
-  // Loyalty Points calculation: 1 Pt = ₹1 instant discount (fetched directly from backend)
-  const availablePoints = (typeof user?.points === "number" ? user.points : null) ?? (typeof serverCustomer?.points === "number" ? serverCustomer.points : 0);
+  // Loyalty Points calculation: 1 Pt = ₹1 instant discount (fetched directly from backend database & CRM ledger)
+  const availablePoints = (typeof serverCustomer?.points === "number" ? serverCustomer.points : null) ?? (typeof user?.points === "number" ? user.points : 0);
   const maxPointsDiscount = availablePoints;
   const pointsToRedeem = Math.min(maxPointsDiscount, cartSubtotal);
   const pointsDiscount = redeemLoyalty ? pointsToRedeem : 0;
