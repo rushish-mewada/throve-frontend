@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { trackOrderAction } from '@/actions/tracking';
@@ -14,6 +14,7 @@ import styles from './OrderTracker.module.css';
 export default function OrderTracker({
   loggedInUser = null,
   initialOrders = [],
+  initialTracking = null,
   initialSelectedId = null,
 }) {
   const hasUserOrders = Boolean(loggedInUser && Array.isArray(initialOrders) && initialOrders.length > 0);
@@ -30,7 +31,7 @@ export default function OrderTracker({
   const [orderId, setOrderId] = useState(initialSelectedId || '');
   const [contact, setContact] = useState(loggedInUser?.phone || '');
   const [isLoading, setIsLoading] = useState(false);
-  const [trackingResult, setTrackingResult] = useState(null);
+  const [trackingResult, setTrackingResult] = useState(initialTracking);
   const [error, setError] = useState('');
 
   // Fetch tracking for a selected order
@@ -58,13 +59,6 @@ export default function OrderTracker({
       setIsLoading(false);
     }
   }, [loggedInUser]);
-
-  // Automatically fetch tracking on load for logged-in user's active order
-  useEffect(() => {
-    if (hasUserOrders && selectedOrder && !showManualForm) {
-      fetchTrackingForOrder(selectedOrder);
-    }
-  }, [hasUserOrders, selectedOrder, showManualForm, fetchTrackingForOrder]);
 
   const handleManualTrack = async (e) => {
     e.preventDefault();

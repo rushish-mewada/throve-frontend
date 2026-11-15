@@ -3,15 +3,15 @@
 import { getOrderById, getCustomerOrders } from "@/lib/storefront/orders";
 
 /**
- * Server Action: Look up live shipment tracking and order status.
- * Authenticates order lookup using Order ID and customer Phone or Email.
+ * Shared logic to look up live shipment tracking and order status.
+ * Can be called during Server Component SSR or from a Server Action RPC.
  *
  * @param {Object} params
  * @param {string} params.orderId
  * @param {string} params.contact - Phone number or email address
  * @returns {Promise<{ ok: boolean, data?: Object, error?: string }>}
  */
-export async function trackOrderAction({ orderId, contact } = {}) {
+export async function getOrderTracking({ orderId, contact } = {}) {
   try {
     const cleanOrderId = String(orderId || "").trim();
     const cleanContact = String(contact || "").trim();
@@ -125,4 +125,17 @@ export async function trackOrderAction({ orderId, contact } = {}) {
     console.error("[Track Order Action Error]:", error);
     return { ok: false, error: "An unexpected error occurred while locating shipment. Please try again." };
   }
+}
+
+/**
+ * Server Action: Look up live shipment tracking and order status.
+ * Authenticates order lookup using Order ID and customer Phone or Email.
+ *
+ * @param {Object} params
+ * @param {string} params.orderId
+ * @param {string} params.contact - Phone number or email address
+ * @returns {Promise<{ ok: boolean, data?: Object, error?: string }>}
+ */
+export async function trackOrderAction({ orderId, contact } = {}) {
+  return getOrderTracking({ orderId, contact });
 }
