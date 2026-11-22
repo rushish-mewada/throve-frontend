@@ -1122,7 +1122,7 @@ export default function CheckoutClient({ serverCustomer = null }) {
                   />
 
                   <CustomInput
-                    label="Mobile Number (for WhatsApp delivery alerts) *"
+                    label="Mobile Number *"
                     id="address-phone"
                     name="tel"
                     type="tel"
@@ -1135,7 +1135,7 @@ export default function CheckoutClient({ serverCustomer = null }) {
                   />
 
                   <CustomInput
-                    label="Email Address (for GST tax invoice) *"
+                    label="Email Address *"
                     id="address-email"
                     name="email"
                     type="email"
