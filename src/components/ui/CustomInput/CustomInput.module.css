@@ -71,6 +71,17 @@
   color: #78716c;
 }
 
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus,
+.input:-webkit-autofill:active {
+  -webkit-text-fill-color: #1c1917 !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  transition: background-color 5000000s ease-in-out 0s;
+  caret-color: #1c1917;
+}
+
 .errorText {
   font-family: var(--font-poppins), sans-serif;
   font-size: 0.75rem;
