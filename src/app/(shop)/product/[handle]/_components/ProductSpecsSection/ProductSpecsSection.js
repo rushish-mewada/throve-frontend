@@ -285,7 +285,7 @@ export default function ProductSpecsSection({ product }) {
                 );
               }
 
-              // Layout: image_only (Strict 16:9 Widescreen Image with Overlay Caption)
+              // Layout: image_only (Strict 16:9 Widescreen Image)
               if (block.layout === "image_only") {
                 return (
                   <article key={block.id || block.title} className={styles.layoutImageOnly}>
@@ -297,12 +297,6 @@ export default function ProductSpecsSection({ product }) {
                         sizes="(max-width: 1024px) 100vw, 1100px"
                         style={{ objectFit: "cover" }}
                       />
-                      {block.caption && (
-                        <div className={styles.imageOnlyCaption}>
-                          <strong>{block.caption}</strong>
-                          <span>Aspect Ratio 16:9 Cinematic</span>
-                        </div>
-                      )}
                     </div>
                   </article>
                 );
